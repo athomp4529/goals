@@ -448,6 +448,65 @@
                   </div>
                 </sc-for>
               </div>
+              <div style="display:flex;flex-direction:column;gap:16px">
+                <div style="display:flex;flex-direction:column;gap:4px">
+                  <h3 style="margin:0;font-size:20px;font-weight:700;letter-spacing:-0.01em">Your full plan</h3>
+                  <p style="margin:0;font-size:14px;color:var(--text-secondary);line-height:1.5">This is exactly what your Director and the Operator see when reviewing your plan.</p>
+                </div>
+                <x-import component-from-global-scope="ChickFilADesignSystem_a0dd25.Card" padding="24px" hint-size="100%,260px">
+                  <details open>
+                    <summary style="cursor:pointer;font-size:16px;font-weight:700">2026 reflection and support</summary>
+                    <div style="display:flex;flex-direction:column;gap:14px;margin-top:14px">
+                      <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.08em;font-weight:500">What worked (keep doing)</span><span style="font-size:14px;line-height:1.5">{{ pd.lesson0 }}</span></div>
+                      <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.08em;font-weight:500">What didn't work, and the lesson</span><span style="font-size:14px;line-height:1.5">{{ pd.lesson1 }}</span></div>
+                      <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.08em;font-weight:500">What we will stop doing</span><span style="font-size:14px;line-height:1.5">{{ pd.stop }}</span></div>
+                      <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.08em;font-weight:500">Team recognition at milestones</span><span style="font-size:14px;line-height:1.5">{{ pd.recog }}</span></div>
+                      <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.08em;font-weight:500">Sustaining results</span><span style="font-size:14px;line-height:1.5">{{ pd.sustain }}</span></div>
+                      <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.08em;font-weight:500">What excites the leader most</span><span style="font-size:14px;line-height:1.5">{{ pd.excite }}</span></div>
+                    </div>
+                  </details>
+                </x-import>
+                <sc-for list="{{ reviewGoals }}" as="g" hint-placeholder-count="1">
+                  <x-import component-from-global-scope="ChickFilADesignSystem_a0dd25.Card" padding="24px" hint-size="100%,220px">
+                    <div style="display:flex;flex-direction:column;gap:14px">
+                      <div style="display:flex;flex-direction:column;gap:4px">
+                        <span style="font-size:12px;letter-spacing:.14em;font-weight:500;text-transform:uppercase;color:var(--cfa-red)">{{ g.eyebrow }}</span>
+                        <span style="font-size:18px;font-weight:700;line-height:1.3;text-wrap:pretty">{{ g.statementOr }}</span>
+                        <span style="font-size:14px;font-weight:500;color:var(--cfa-navy)">{{ g.goalLine }}</span>
+                      </div>
+                      <div style="display:flex;gap:28px;flex-wrap:wrap">
+                        <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.08em;font-weight:500">Metric</span><span style="font-size:15px;font-weight:500">{{ g.metricOr }}</span></div>
+                        <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.08em;font-weight:500">Baseline → target</span><span style="font-size:15px;font-weight:500">{{ g.baseline }} → {{ g.target }}</span></div>
+                        <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.08em;font-weight:500">By</span><span style="font-size:15px;font-weight:500">{{ g.deadlineFmt }}</span></div>
+                        <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.08em;font-weight:500">$ impact</span><span style="font-size:15px;font-weight:500">{{ g.finLine }}</span></div>
+                      </div>
+                      <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px">
+                        <sc-for list="{{ g.msV }}" as="m" hint-placeholder-count="4">
+                          <div style="background:var(--surface-subtle);border-radius:var(--radius-sm);padding:8px 10px;display:flex;flex-direction:column;gap:2px"><span style="font-size:11px;font-weight:500;color:var(--text-secondary)">{{ m.q }}</span><span style="font-size:13px;font-weight:500">{{ m.val }}</span></div>
+                        </sc-for>
+                      </div>
+                      <details open style="border-top:1px solid var(--border-subtle);padding-top:12px">
+                        <summary style="cursor:pointer;font-size:14px;font-weight:500;color:var(--cfa-navy)">Full goal details</summary>
+                        <div style="display:flex;flex-direction:column;gap:14px;margin-top:14px">
+                          <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.08em;font-weight:500">Why this goal, and why now</span><span style="font-size:14px;line-height:1.5">{{ g.whyLine }}</span></div>
+                          <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.08em;font-weight:500">Key actions</span>
+                            <sc-for list="{{ g.actionsV }}" as="a" hint-placeholder-count="2">
+                              <div style="display:grid;grid-template-columns:24px minmax(0,1fr) minmax(0,.5fr) 100px;gap:10px;font-size:14px;line-height:1.45;background:var(--surface-subtle);border-radius:var(--radius-sm);padding:8px 10px"><span style="font-weight:700;color:var(--text-secondary)">{{ a.n }}</span><span>{{ a.text }}</span><span style="color:var(--text-secondary)">{{ a.owner }}</span><span style="color:var(--text-secondary)">{{ a.dueFmt }}</span></div>
+                            </sc-for>
+                          </div>
+                          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px">
+                            <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.08em;font-weight:500">Resources needed</span><span style="font-size:14px;line-height:1.5">{{ g.resLine }}</span></div>
+                            <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.08em;font-weight:500">Training</span><span style="font-size:14px;line-height:1.5">{{ g.trainingLine }}</span></div>
+                            <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.08em;font-weight:500">Needs from other areas</span><span style="font-size:14px;line-height:1.5">{{ g.depLine }}</span></div>
+                            <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.08em;font-weight:500">Biggest risk and backup plan</span><span style="font-size:14px;line-height:1.5">{{ g.risks }}</span></div>
+                          </div>
+                          <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.08em;font-weight:500">How the $ impact was calculated</span><span style="font-size:14px;line-height:1.5">{{ g.finCalc }}</span></div>
+                        </div>
+                      </details>
+                    </div>
+                  </x-import>
+                </sc-for>
+              </div>
               <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
                 <x-import component-from-global-scope="ChickFilADesignSystem_a0dd25.Button" disabled="{{ cannotSubmit }}" onClick="{{ submit }}" hint-size="160px,44px">{{ submitLabel }}</x-import>
                 <x-import component-from-global-scope="ChickFilADesignSystem_a0dd25.Button" variant="ghost" onClick="{{ goPrint }}" hint-size="160px,44px">See One-Page Plan</x-import>
@@ -554,6 +613,7 @@
                   <div style="display:flex;flex-direction:column"><span style="font-size:11px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.08em">By</span><span style="font-size:16px;font-weight:700">{{ g.deadlineFmt }}</span></div>
                 </div>
               </div>
+              <span style="font-size:13px;line-height:1.5"><strong style="font-weight:500">Why now:</strong> {{ g.whyLine }}</span>
               <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--border-subtle);border-radius:var(--radius-sm)">
                 <sc-for list="{{ g.msV }}" as="m" hint-placeholder-count="4">
                   <div style="display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-right:1px solid var(--border-subtle)"><span style="font-size:11px;font-weight:500;color:var(--text-secondary)">{{ m.q }}</span><span style="font-size:13px;font-weight:500">{{ m.val }}</span></div>
@@ -568,14 +628,19 @@
                 </div>
                 <div style="display:flex;flex-direction:column;gap:8px;font-size:13px;line-height:1.45">
                   <span><strong style="font-weight:500">Resources:</strong> {{ g.resLine }}</span>
+                  <span><strong style="font-weight:500">Training:</strong> {{ g.trainingLine }}</span>
                   <span><strong style="font-weight:500">Needs from:</strong> {{ g.depLine }}</span>
                   <span><strong style="font-weight:500">Risk:</strong> {{ g.risks }}</span>
                   <span><strong style="font-weight:500">$ impact:</strong> {{ g.finLine }}</span>
+                  <span><strong style="font-weight:500">$ calculation:</strong> {{ g.finCalc }}</span>
                 </div>
               </div>
             </section>
           </sc-for>
           <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px">
+            <div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--cfa-navy)">Stop doing</span><span style="font-size:13px;line-height:1.5">{{ pd.stop }}</span></div>
+            <div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--cfa-navy)">Sustaining results</span><span style="font-size:13px;line-height:1.5">{{ pd.sustain }}</span></div>
+            <div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--cfa-navy)">What excites us</span><span style="font-size:13px;line-height:1.5">{{ pd.excite }}</span></div>
             <div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--cfa-navy)">Recognition</span><span style="font-size:13px;line-height:1.5">{{ recog }}</span></div>
             <div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--cfa-navy)">Check-ins</span><span style="font-size:13px;line-height:1.5">First week of April, July, October and January.</span></div>
           </div>
@@ -731,6 +796,19 @@
               <p style="margin:0;color:var(--text-secondary)">This leader hasn't started a plan yet.</p>
             </x-import>
           </sc-if>
+          <x-import component-from-global-scope="ChickFilADesignSystem_a0dd25.Card" padding="24px" hint-size="100%,260px">
+            <details open>
+              <summary style="cursor:pointer;font-size:16px;font-weight:700">2026 reflection and support</summary>
+              <div style="display:flex;flex-direction:column;gap:14px;margin-top:14px">
+                <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.08em;font-weight:500">What worked (keep doing)</span><span style="font-size:14px;line-height:1.5">{{ rv.lesson0 }}</span></div>
+                <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.08em;font-weight:500">What didn't work, and the lesson</span><span style="font-size:14px;line-height:1.5">{{ rv.lesson1 }}</span></div>
+                <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.08em;font-weight:500">What we will stop doing</span><span style="font-size:14px;line-height:1.5">{{ rv.stop }}</span></div>
+                <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.08em;font-weight:500">Team recognition at milestones</span><span style="font-size:14px;line-height:1.5">{{ rv.recog }}</span></div>
+                <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.08em;font-weight:500">Sustaining results</span><span style="font-size:14px;line-height:1.5">{{ rv.sustain }}</span></div>
+                <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.08em;font-weight:500">What excites the leader most</span><span style="font-size:14px;line-height:1.5">{{ rv.excite }}</span></div>
+              </div>
+            </details>
+          </x-import>
           <sc-for list="{{ rv.goals }}" as="g" hint-placeholder-count="1">
             <x-import component-from-global-scope="ChickFilADesignSystem_a0dd25.Card" padding="24px" hint-size="100%,220px">
               <div style="display:flex;flex-direction:column;gap:14px">
@@ -750,7 +828,24 @@
                     <div style="background:var(--surface-subtle);border-radius:var(--radius-sm);padding:8px 10px;display:flex;flex-direction:column;gap:2px"><span style="font-size:11px;font-weight:500;color:var(--text-secondary)">{{ m.q }}</span><span style="font-size:13px;font-weight:500">{{ m.val }}</span></div>
                   </sc-for>
                 </div>
-                <span style="font-size:14px;line-height:1.5;color:var(--text-secondary)"><strong style="font-weight:500;color:var(--text-primary)">Needs from:</strong> {{ g.depLine }} · <strong style="font-weight:500;color:var(--text-primary)">Risk:</strong> {{ g.risks }}</span>
+                <details open style="border-top:1px solid var(--border-subtle);padding-top:12px">
+                  <summary style="cursor:pointer;font-size:14px;font-weight:500;color:var(--cfa-navy)">Full goal details</summary>
+                  <div style="display:flex;flex-direction:column;gap:14px;margin-top:14px">
+                    <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.08em;font-weight:500">Why this goal, and why now</span><span style="font-size:14px;line-height:1.5">{{ g.whyLine }}</span></div>
+                    <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.08em;font-weight:500">Key actions</span>
+                      <sc-for list="{{ g.actionsV }}" as="a" hint-placeholder-count="2">
+                        <div style="display:grid;grid-template-columns:24px minmax(0,1fr) minmax(0,.5fr) 100px;gap:10px;font-size:14px;line-height:1.45;background:var(--surface-subtle);border-radius:var(--radius-sm);padding:8px 10px"><span style="font-weight:700;color:var(--text-secondary)">{{ a.n }}</span><span>{{ a.text }}</span><span style="color:var(--text-secondary)">{{ a.owner }}</span><span style="color:var(--text-secondary)">{{ a.dueFmt }}</span></div>
+                      </sc-for>
+                    </div>
+                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px">
+                      <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.08em;font-weight:500">Resources needed</span><span style="font-size:14px;line-height:1.5">{{ g.resLine }}</span></div>
+                      <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.08em;font-weight:500">Training</span><span style="font-size:14px;line-height:1.5">{{ g.trainingLine }}</span></div>
+                      <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.08em;font-weight:500">Needs from other areas</span><span style="font-size:14px;line-height:1.5">{{ g.depLine }}</span></div>
+                      <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.08em;font-weight:500">Biggest risk and backup plan</span><span style="font-size:14px;line-height:1.5">{{ g.risks }}</span></div>
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.08em;font-weight:500">How the $ impact was calculated</span><span style="font-size:14px;line-height:1.5">{{ g.finCalc }}</span></div>
+                  </div>
+                </details>
               </div>
             </x-import>
           </sc-for>
@@ -1264,6 +1359,8 @@ class Component extends DCLogic {
       metricLine: !isOwn ? (pri ? [pri.metric, (pri.baseline ? pri.baseline + ' → ' : '') + 'Target ' + (pri.target || '—')].filter(Boolean).join(' · ') : '') : [g.metric, (g.baseline || '?') + ' → ' + (g.target || '?'), 'by ' + fmt(g.deadline)].filter(Boolean).join(' · '),
       deadlineFmt: fmt(g.deadline),
       risks: g.risks || '—',
+      whyLine: g.why || '—', finCalc: g.fin === 'none' ? 'No direct $ impact' : (g.finWhy || 'Calculation not provided'),
+      trainingLine: g.training ? (g.trainingNote || 'Training needed (not described)') : 'None',
       canRemove: isOwn || orphan,
       remove: () => this.mut(areaId, p => p.goals.splice(i, 1)),
       metricPh: pri && pri.metric ? 'e.g. ' + pri.metric : 'e.g. DT departure time',
@@ -1418,6 +1515,7 @@ class Component extends DCLogic {
     const rv = {
       name: rA.name, leader: rA.leader + (rDir ? ' · Director: ' + rDir : ''), leaderShort: rA.leader, status: rst, tone: STATUS_TONE[rst], empty: rP.goals.length === 0,
       goals: rP.goals.map((g, i) => this.goalView(s.reviewArea, g, i)),
+      lesson0: rP.lessons[0] || '—', lesson1: rP.lessons[1] || '—', stop: rP.stop || '—', recog: rP.recog || '—', sustain: rP.sustain || '—', excite: rP.excite || '—',
       checks: rChecks.map(checkView), feedback: rP.feedback, approveLabel, stageLine,
       cannotAct: !canAct || rP.goals.length === 0, cannotRevise: !canAct || rP.goals.length === 0 || !s.reviewNote.trim()
     };
@@ -1474,6 +1572,7 @@ class Component extends DCLogic {
       lesson0: p.lessons[0], lesson1: p.lessons[1], recog: p.recog, sustain: p.sustain, excite: p.excite,
       onLesson0: this.tx(areaId, (pl, v) => { pl.lessons[0] = v; }), onLesson1: this.tx(areaId, (pl, v) => { pl.lessons[1] = v; }),
       onRecog: L('recog'), onSustain: L('sustain'), onExcite: L('excite'),
+      reviewGoals: goalsRaw, pd: { lesson0: p.lessons[0] || '—', lesson1: p.lessons[1] || '—', stop: p.stop || '—', recog: p.recog || '—', sustain: p.sustain || '—', excite: p.excite || '—' },
       goalsV, noItems: p.goals.length === 0,
       step2Intro: myAssigned.length ? (dn ? dn : 'Your Director') + ' assigned ' + (myAssigned.length === 1 ? 'this priority' : 'these priorities') + ' to ' + area.name + '. Each one supports one or more of the Operator\u2019s goals.'
         : 'No priorities are assigned to ' + area.name + ' yet. Check with ' + (dn || 'your Director') + ', or add one of your own. Write it as: action + metric + target + date.',
